@@ -241,26 +241,20 @@ Test coverage includes:
 
 > **Instructions**: Document 3–5 real development activities where you used the **Code0 VS Code extension** during development. Fill in each section based on your actual usage.
 
-### Activity 1: [Title of Development Task]
-- **Development task**: _Describe the feature, component, or bug you worked on._
-- **How Code0 assisted**: _Explain how you used Code0 (e.g., code generation, refactoring, debugging, test writing)._
-- **What I independently reviewed or verified**: _Describe what you checked manually (edge cases, security, validation, tests, etc.)._
-- **Final implementation outcome**: _Summarize the final working result._
+### Activity 1: Fix Backend Environment Configuration
+- **Development task**: Resolve the backend startup error caused by the missing `MONGO_URI` environment variable.
+- **How Code0 assisted**: Traced configuration loading from `server.js` to the database connection helper and identified that dotenv reads `backend/.env`, not `.env.example`. Created a local environment-file template.
+- **What I independently reviewed or verified**: Ran `npm start` again and checked that the missing-variable error was gone; startup then proceeded to the database connection stage.
+- **Final implementation outcome**: The backend loads `MONGO_URI` from its local environment file. A subsequent Atlas TLS error remains under investigation.
 
-### Activity 2: [Title of Development Task]
-- **Development task**: _Describe the feature, component, or bug you worked on._
-- **How Code0 assisted**: _Explain how you used Code0._
-- **What I independently reviewed or verified**: _Describe what you checked manually._
-- **Final implementation outcome**: _Summarize the final working result._
+### Activity 2: Configure MongoDB Atlas
+- **Development task**: Use the existing MongoDB Atlas cluster instead of requiring a local MongoDB installation.
+- **How Code0 assisted**: Adapted the connection string to the provided Atlas SRV hostname and `careertrack` database, and separated the tracked example configuration from the local database password.
+- **What I independently reviewed or verified**: Checked that the URI uses the Atlas cluster hostname and database name, and that `.env` files are ignored by Git.
+- **Final implementation outcome**: The backend is configured to target Atlas; the database connection still depends on valid Atlas credentials and network access.
 
-### Activity 3: [Title of Development Task]
-- **Development task**: _Describe the feature, component, or bug you worked on._
-- **How Code0 assisted**: _Explain how you used Code0._
-- **What I independently reviewed or verified**: _Describe what you checked manually._
-- **Final implementation outcome**: _Summarize the final working result._
-
-### Activity 4: [Title of Development Task] *(Optional)*
-- **Development task**: _Describe the feature, component, or bug you worked on._
-- **How Code0 assisted**: _Explain how you used Code0._
-- **What I independently reviewed or verified**: _Describe what you checked manually._
-- **Final implementation outcome**: _Summarize the final working result._
+### Activity 3: Investigate Atlas TLS Connection Failure
+- **Development task**: Diagnose the OpenSSL TLS alert returned while connecting to Atlas.
+- **How Code0 assisted**: Checked the URI structure and SRV DNS lookup, then probed TLS negotiation with the discovered cluster nodes without exposing credentials.
+- **What I independently reviewed or verified**: Reran `npm start` and compared its output with the earlier missing-variable error. I did not disable TLS verification.
+- **Final implementation outcome**: The URI resolves to Atlas nodes, but TLS negotiation is inconsistent from the current network. Atlas network access and local firewall or VPN settings still need to be checked.
